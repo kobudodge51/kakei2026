@@ -344,9 +344,10 @@ function viewEntry(C){
   var h='<div class="card"><h2>結果の入力</h2><div class="progress" aria-label="入力済み '+n+' / '+ms.length+'"><b style="width:'+(n/ms.length*100).toFixed(1)+'%"></b></div>'+
    '<p class="note">入力済み '+n+' / '+ms.length+' 試合。数字は試合終了時の内野人数（決勝戦は取ったセット数）です。'+(MOBILE?'<b>数字を2つ打つと自動で保存</b>され、次の試合に進みます。':'テンキーで <b>左の数字 → 右の数字 → Enter</b> で保存し、次の試合に進みます（2〜9と0は自動で右の欄へ移ります。10〜19は「1」に続けてもう1桁打ってください）。↑↓キーで試合を移動できます。')+'</p>'+
    seg('efil',efil,[['all','すべて'],['pre','予選'],['tour','決勝T'],['todo','未入力だけ']])+'</div>';
-  h+='<div class="etbl-wrap"><table class="etbl"><colgroup><col style="width:170px"><col><col style="width:100px"><col style="width:22px"><col style="width:100px"><col><col style="width:170px"><col style="width:132px"></colgroup><thead><tr><th class="c-no">試合</th><th class="c-tm r">チーム（左）</th><th class="c-in" colspan="3">内野人数</th><th class="c-tm">チーム（右）</th><th class="c-v">Vポイント勝者</th><th class="c-op"></th></tr></thead><tbody>';
+  function tbl(sub,two){var h='';
+  h+='<div class="etbl-wrap"><table class="etbl'+(two?' two':'')+'">'+(two?'<colgroup><col style="width:96px"><col><col style="width:54px"><col style="width:14px"><col style="width:54px"><col><col style="width:118px"><col style="width:72px"></colgroup>':'<colgroup><col style="width:170px"><col><col style="width:100px"><col style="width:22px"><col style="width:100px"><col><col style="width:170px"><col style="width:132px"></colgroup>')+'<thead><tr><th class="c-no">試合</th><th class="c-tm r">チーム（左）</th><th class="c-in" colspan="3">内野人数</th><th class="c-tm">チーム（右）</th><th class="c-v">Vポイント勝者</th><th class="c-op"></th></tr></thead><tbody>';
   var prevSec='';
-  list.forEach(function(m){
+  sub.forEach(function(m){
     var sec=m.kind==='pre'?'予選リーグ':'決勝トーナメント';
     if(sec!==prevSec){h+='<tr class="sec"><td colspan="8">'+sec+'</td></tr>';prevSec=sec}
     var ok=!!(m.a&&m.b)&&!m.off,st=rowState(m),k=m.key,mx=maxOf(m);
@@ -360,12 +361,15 @@ function viewEntry(C){
      '<td class="c-v">'+(m.kind==='tour'?'<div class="vin'+(tie?' on':'')+'"><span class="vl">'+(tie?'Vポイント後の最終':'同点のときだけ')+'</span><input class="num vnum" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" id="in-'+k+'-fa" data-k="'+k+'" data-s="fa" data-max="19" value="'+fVal(m,'fa')+'"'+(tie?'':' disabled')+' aria-label="Vポイント後の'+esc(m.a||'左')+'の数字"><b>−</b><input class="num vnum" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" id="in-'+k+'-fb" data-k="'+k+'" data-s="fb" data-max="19" value="'+fVal(m,'fb')+'"'+(tie?'':' disabled')+' aria-label="Vポイント後の'+esc(m.b||'右')+'の数字"></div>':'')+'</td>'+
      '<td class="c-op"><button type="button" class="sv" data-save="'+k+'" tabindex="-1"'+(ok?'':' disabled')+'>'+(st==='saved'?'保存済み':'保存')+'</button>'+(sc(k)?'<button type="button" class="del" data-del="'+k+'" tabindex="-1" aria-label="この試合の結果を消す">消す</button>':'')+'</td></tr>';
   });
-  h+='</tbody></table></div>';
+  h+='</tbody></table></div>';return h}
+  if(MOBILE)h+=tbl(list,false);
+  else h+='<div class="e2col">'+['A','B'].map(function(c){return '<section class="e2c '+c.toLowerCase()+'"><h3 class="e2h">'+c+'コート</h3>'+tbl(list.filter(function(m){return m.court===c}),true)+'</section>'}).join('')+'</div>';
   return h;
 }
+function erows(k){var cur=document.querySelector('tr.er[data-row="'+k+'"]'),tb=cur&&cur.closest('table')||document;return [].slice.call(tb.querySelectorAll('tr.er'))}
 function findM(k){return allMatches(compute()).filter(function(m){return m.key===k})[0]}
 function focusNext(k){
-  var rows=[].slice.call(document.querySelectorAll('tr.er')),i=-1;rows.forEach(function(r,j){if(r.getAttribute('data-row')===k)i=j});
+  var rows=erows(k),i=-1;rows.forEach(function(r,j){if(r.getAttribute('data-row')===k)i=j});
   for(var j=i+1;j<rows.length;j++){var inp=rows[j].querySelector('input.num:not([disabled])');if(inp){inp.focus();inp.select();var r=inp.getBoundingClientRect();if(r.top<120||r.bottom>window.innerHeight-120)inp.scrollIntoView({block:'center'});return}}
 }
 function saveRow(k,goNext){
@@ -489,7 +493,7 @@ document.addEventListener('keydown',function(e){var t=e.target;if(e.isComposing|
   if(sd==='b'){var m=findM(k);if(cellVal(m,'a')===''){var na=document.getElementById('in-'+k+'-a');if(na)na.focus();return}if(cellVal(m,'b')==='')return;
     if(m.kind==='tour'&&cellVal(m,'a')===cellVal(m,'b')&&!wVal(m)){var f1=document.getElementById('in-'+k+'-fa');if(f1&&!f1.disabled){f1.focus();f1.select();return}}}
   saveRow(k,true)});
-function moveRow(k,sd,d){var rows=[].slice.call(document.querySelectorAll('tr.er')),i=-1;rows.forEach(function(r,j){if(r.getAttribute('data-row')===k)i=j});
+function moveRow(k,sd,d){var rows=erows(k),i=-1;rows.forEach(function(r,j){if(r.getAttribute('data-row')===k)i=j});
   for(var j=i+d;j>=0&&j<rows.length;j+=d){var inp=rows[j].querySelector('input.num[data-s="'+(sd==='fa'||sd==='fb'?'a':sd)+'"]:not([disabled])');if(inp){inp.focus();inp.select();inp.scrollIntoView({block:'nearest'});return}}}
 function focusFirst(){if(MOBILE)return;var rows=document.querySelectorAll('tr.er.empty,tr.er.dirty');for(var i=0;i<rows.length;i++){var inp=rows[i].querySelector('input.num:not([disabled])');if(inp){inp.focus();inp.select();inp.scrollIntoView({block:'center'});return}}}
 document.addEventListener('focusin',function(e){if(e.target.classList&&e.target.classList.contains('num'))e.target.select()});

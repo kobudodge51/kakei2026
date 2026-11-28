@@ -844,3 +844,24 @@ a{color:var(--blue)}:root[data-theme="dark"] a{color:#7CCBFF}
 :root[data-theme="dark"] .seatmap,:root[data-theme="dark"] .seatv{background:var(--surface2)}
 :root[data-theme="dark"] .sm-c{background:var(--surface)}
 .cover::before{background:linear-gradient(90deg,var(--sky),var(--blue) 30%,var(--violet) 50%,var(--orange) 75%,var(--coral))!important}
+/* PC入力：Aコート左・Bコート右の2列 */
+.e2col{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+.e2c{min-width:0}
+.e2h{margin:0 0 6px;padding:6px 12px;border-radius:10px;color:#fff;font-size:15px;background:linear-gradient(135deg,#FFAA4A,var(--court-a))}
+.e2c.b .e2h{background:linear-gradient(135deg,var(--sky),var(--court-b))}
+.etbl.two{font-size:12.5px}
+.etbl.two .c-no{font-size:11.5px;line-height:1.25}
+.etbl.two .c-no .dv{display:inline-block;margin-top:2px;font-size:9.5px}
+.etbl.two .c-no b{display:none}
+.etbl.two .c-tm{font-size:12.5px;overflow-wrap:anywhere;line-height:1.25}
+.etbl.two input.num{width:100%;font-size:20px;padding:6px 2px}
+.etbl.two .vin{flex-wrap:wrap;gap:2px}.etbl.two .vin .vl{font-size:9.5px;width:100%}
+.etbl.two .vin input.num{width:42px;font-size:16px}
+.etbl.two .c-op .sv,.etbl.two .c-op .del{font-size:11px;padding:4px 6px}
+@media (max-width:1100px){.e2col{grid-template-columns:1fr}}
+.etbl.two{min-width:0}
+.etbl.two .c-no,.etbl.two .c-v,.etbl.two .c-op,.etbl.two th.c-in{width:auto}
+.etbl.two td{padding:5px 4px}
+.etbl.two .c-op{white-space:normal;text-align:center}
+.etbl.two .c-op .sv,.etbl.two .c-op .del{display:block;width:100%;margin:2px 0}
+body.wide main .wrap,body.wide header.top .wrap{max-width:1560px}
