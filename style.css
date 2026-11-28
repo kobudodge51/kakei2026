@@ -865,3 +865,4 @@ a{color:var(--blue)}:root[data-theme="dark"] a{color:#7CCBFF}
 .etbl.two .c-op{white-space:normal;text-align:center}
 .etbl.two .c-op .sv,.etbl.two .c-op .del{display:block;width:100%;margin:2px 0}
 body.wide main .wrap,body.wide header.top .wrap{max-width:1560px}
+.etbl .c-no .dv{display:table;margin-top:3px}
