@@ -867,3 +867,23 @@ a{color:var(--blue)}:root[data-theme="dark"] a{color:#7CCBFF}
 body.wide main .wrap,body.wide header.top .wrap{max-width:1560px}
 .etbl .c-no .dv{display:table;margin-top:3px}
 .etbl .c-no .dv,.etbl.two .c-no .dv{display:table!important;margin:3px 0 0!important;clear:both}
+
+/* 優勝の表示：左に「優勝」、右にチーム名（かきつばた杯と同じ） */
+.rc.rc-row{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:14px;text-align:left;padding:14px 18px}
+.rc-row .rc-l{display:grid;justify-items:center;gap:0;padding-right:14px;border-right:2px solid rgba(120,80,0,.25)}
+.rc-row .rc-crown{position:static;font-size:26px;line-height:1;transform:none;animation:none}
+.rc-row .rc-l small{font-family:var(--pop);font-size:20px;letter-spacing:.06em;margin:0}
+.rc-row .rc-r{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 6px;min-width:0}
+.rc-row .rc-r b{font-size:clamp(19px,5.4vw,26px);line-height:1.2;overflow-wrap:anywhere}
+.rc-row .rc-r em{font-style:normal;font-size:14px;font-weight:700;opacity:.85;white-space:nowrap}
+.rc.rc-row{grid-template-areas:none;grid-template-columns:auto minmax(0,1fr);justify-content:stretch;justify-items:stretch;column-gap:14px;padding:12px 16px}
+.rc-row .rc-l,.rc-row .rc-r,.rc-row .rc-crown,.rc-row small,.rc-row b,.rc-row em{grid-area:auto}
+.rc-row .rc-l{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.rc-row .rc-l small{writing-mode:horizontal-tb;letter-spacing:.08em;font-size:20px;white-space:nowrap;color:#8A5A00}
+.rc-row .rc-r{position:relative;z-index:2;justify-content:flex-start}
+.rc-row .rc-r b{font-size:clamp(18px,5.2vw,26px)}
+.rc-row .rc-sp{position:absolute;inset:0;pointer-events:none}
+.rs-champs{display:grid;gap:14px;margin:4px 4px 16px}
+.rs-ch{display:grid;gap:6px}
+.rs-ch>.dv{justify-self:start}
+@media (min-width:700px){.rs-champs{grid-template-columns:1fr 1fr}}

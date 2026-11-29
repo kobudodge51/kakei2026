@@ -255,7 +255,7 @@ function podium(C,div){
 var PREF={};
 function pf(n){return ''}
 function champBox(label,name,pref){var sp='';for(var i=0;i<10;i++)sp+='<i style="left:'+(5+i*9.5)+'%;top:'+(i%2?18:70)+'%;animation-delay:-'+(i*.31).toFixed(2)+'s"></i>';
-  return '<div class="rc"><div class="rc-sp">'+sp+'</div><div class="rc-crown">👑</div><small>'+label+'</small><b>'+(name?esc(name):'未確定')+'</b>'+(pref?'<em>'+pref+'</em>':'')+'</div>'}
+  return '<div class="rc rc-row"><div class="rc-sp">'+sp+'</div><div class="rc-l"><span class="rc-crown">👑</span><small>'+label+'</small></div><div class="rc-r"><b>'+(name?esc(name):'未確定')+'</b>'+(pref?'<em>（'+esc(pref)+'）</em>':'')+'</div></div>'}
 function rmatch(m){
   if(!m)return '';var fv=m.fin?finalV(m.id):null,v=m.fin?(fv?{a:fv.a,b:fv.b}:null):mv(m),aw=m.fin&&!(fv&&fv.done)?null:winA(v);
   function row(nm,sd){var w=(sd==='a')===aw&&aw!==null,val=v?(m.fin?v[sd]:(vf(v,sd)||v[sd])):'–';return '<div class="rm-r'+(w?' w':'')+'"><span>'+esc(nm||(sd==='a'?m.pa:m.pb)||'')+'</span><b>'+val+(w&&v&&!m.fin&&v.a===v.b&&v.w?'<i class="rv">V</i>':'')+'</b></div>'}
@@ -267,11 +267,12 @@ function viewResult(C){
   var done=C.T.A12.win&&C.T.B11.win;
   h+='<section class="rs-hero"><span class="rs-k">'+(done?'FINAL RESULT':'RESULT')+'</span><h2>🏆 '+(done?'最終結果':'大会結果')+'</h2><p>第19回 霞渓杯</p></section>';
   if(!C.T.A12.win&&!C.T.B11.win)h+='<p class="note" style="text-align:center">決勝戦が終わると、ここに最終結果が表示されます。</p>';
+  var T0=C.T;h+='<div class="rs-champs">'+[['OF',T0.A12.win],['JR',T0.B11.win]].map(function(x){return '<div class="rs-ch"><span class="dv '+x[0]+'">'+DIV[x[0]].nm+'</span>'+champBox('優勝',x[1],'')+'</div>'}).join('')+'</div>';
   h+='<div class="rs-cols">';
   ['OF','JR'].forEach(function(d){var T=C.T,rows,ids,ch;
     if(d==='OF'){var f=T.A12,t=T.A11;rows=[['p2','準優勝',f.lose],['p3','3位',t.win],['p4','4位',t.lose]];ids=['A9','A10','A11','A12'];ch=f.win}
     else{var g=T.B11;rows=[['p2','準優勝',g.lose],['p3','3位',T.B9.lose],['p3','3位',T.B10.lose]];ids=['B9','B10','B11'];ch=g.win}
-    h+='<section class="rs-col '+d+'"><h3 class="rs-dt"><span class="dv '+d+'">'+DIV[d].nm+'</span></h3>'+champBox('優勝',ch,'');
+    h+='<section class="rs-col '+d+'"><h3 class="rs-dt"><span class="dv '+d+'">'+DIV[d].nm+'</span></h3><ol class="rs-pod"><li class="p1"><span class="pl">優勝</span><b>'+(ch?esc(ch):'<span class="ph">未確定</span>')+'</b></li></ol>';
     h+='<ol class="rs-pod">'+rows.map(function(r){return '<li class="'+r[0]+'"><span class="pl">'+r[1]+'</span><b>'+(r[2]?esc(r[2]):'<span class="ph">未確定</span>')+'</b></li>'}).join('')+'</ol>';
     h+='<div class="rm-list">'+ids.map(function(id){return rmatch(byId[id])}).join('')+'</div></section>'});
   return h+'</div>';
